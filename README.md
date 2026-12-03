@@ -41,7 +41,8 @@ This repository holds the FCS funding allocation code (FCS.Core), separated from
 | --- | --- | --- |
 | Visual Studio / MSBuild | 2022 (17.x) | With .NET Framework 4.8 targeting pack |
 | .NET SDK | 6.0 and 8.0 | FundingAllocation is net6.0; tests, FeedReader and the host site are net8.0 |
-| SQL Server | V18.12.1 | Database with the FundingAllocation schema (CI database or LocalDB) |
+| SQL Server | 2016 or later (EF Core 6 supported; confirm the minimum with the team), or LocalDB | Database with the FundingAllocation schema (CI database or LocalDB) |
+| SQL Server Management Studio (optional) | 18.12.1 | Tool for browsing the database. This is the SSMS version, not the SQL Server version |
 | Docker or Podman | Current | Required by the pre-commit secret scan |
 | Access | CI environment access | CI keys for SQL, Service Bus, storage, CRM and CFS. Ask the team |
 
