@@ -2,10 +2,10 @@
 
 > Reads funding allocations from the CFS feed, stores them in SQL and creates or updates contracts and funding allocations in CRM using NServiceBus messaging, for the DfE Funding Service (FCS).
 
-**Status:** [TODO: Active / Maintenance / Deprecated]  
-**Owning team:** [TODO: team name]  
-**Service owner:** [TODO: role or team contact]  
-**Repository:** https://github.com/DFE-Digital/funding-service-fcs-funding-allocation (assumed; confirm)  
+**Status:** Maintenance  
+**Owning team:** FCS  
+**Service owner:** FCS  
+**Repository:** https://github.com/DFE-Digital/funding-service-fcs-funding-allocation  
 **Documentation:** [doc/SEPARATION.md](doc/SEPARATION.md)
 
 ## Overview
@@ -41,9 +41,9 @@ This repository holds the FCS funding allocation code (FCS.Core), separated from
 | --- | --- | --- |
 | Visual Studio / MSBuild | 2022 (17.x) | With .NET Framework 4.8 targeting pack |
 | .NET SDK | 6.0 and 8.0 | FundingAllocation is net6.0; tests, FeedReader and the host site are net8.0 |
-| SQL Server | [TODO: version] | Database with the FundingAllocation schema (CI database or LocalDB) |
+| SQL Server | V18.12.1 | Database with the FundingAllocation schema (CI database or LocalDB) |
 | Docker or Podman | Current | Required by the pre-commit secret scan |
-| Access | [TODO: role] | CI keys for SQL, Service Bus, storage, CRM and CFS. Ask the team |
+| Access | CI environment access | CI keys for SQL, Service Bus, storage, CRM and CFS. Ask the team |
 
 ## Configuration and secrets
 
@@ -187,6 +187,6 @@ Follow [TODO: CONTRIBUTING.md / team guidance]. Include a clear problem statemen
 ## Documentation maintenance
 
 **Last reviewed:** 2026-12-03  
-**Review owner:** [TODO: team / role]
+**Review owner:** FCS
 
 Update this README whenever setup, architecture, build/test commands, deployment, ownership or support processes change. Verify the Quick start instructions on a clean developer environment.
