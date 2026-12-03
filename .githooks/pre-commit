@@ -1,0 +1,44 @@
+#!/bin/sh
+set -eu
+
+IMAGE="ghcr.io/betterleaks/betterleaks:v1"
+
+if command -v docker >/dev/null 2>&1; then
+    container_engine=docker
+elif command -v podman >/dev/null 2>&1; then
+    container_engine=podman
+else
+    printf 'Error: Docker or Podman is required and must be available on PATH.\n' >&2
+    exit 1
+fi
+
+if ! "$container_engine" info >/dev/null 2>&1; then
+    printf 'Error: %s is not running or is not accessible.\n' "$container_engine" >&2
+    exit 1
+fi
+
+# The following environment variables are set to ensure that the Betterleaks container can access the Git repository and its metadata correctly in all envs.
+repo_path=$(git rev-parse --show-toplevel)
+git_dir=$(git rev-parse --absolute-git-dir)
+common_dir=$(git rev-parse --path-format=absolute --git-common-dir)
+
+# Required for Windows Git Bash and MSYS2 environments to prevent path conversion issues when mounting volumes into the container.
+case "$(uname -s)" in
+    MSYS*|MINGW*)
+        MSYS_NO_PATHCONV=1
+        export MSYS_NO_PATHCONV
+        ;;
+esac
+
+echo 'Running betterleaks on current diff. Note: this only checks the current diff, so no existing commits are scanned.' >&2
+
+exec "$container_engine" run --rm \
+    -v "$repo_path:/repo" \
+    -v "$git_dir:/git-meta" \
+    -v "$common_dir:/git-common" \
+    -w /repo \
+    -e GIT_DIR=/git-meta \
+    -e GIT_WORK_TREE=/repo \
+    -e GIT_COMMON_DIR=/git-common \
+    "$IMAGE" \
+    protect --staged --source /repo --no-banner --no-color
