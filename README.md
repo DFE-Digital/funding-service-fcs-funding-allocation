@@ -27,6 +27,7 @@ This repository holds the FCS funding allocation code (FCS.Core), separated from
    cd funding-service-fcs-funding-allocation
    git config core.hooksPath .githooks
    ```
+   This turns on the Betterleaks pre-commit secret scan, which needs Docker or Podman to be running. See [doc/SECRET-SCANNING.md](doc/SECRET-SCANNING.md) for setup, verification and troubleshooting.
 3. Set up local configuration as described in [Configuration and secrets](#configuration-and-secrets).
 4. Restore and build. MSBuild is needed because PullFundingAllocations uses packages.config:
    ```bash
@@ -86,8 +87,10 @@ Names and purposes only. Never commit real values.
 | `FCS.Core/FeedReader` | CFS feed reader (net8.0) |
 | `FCS.Core/PullFundingAllocations` | Console app (.NET Framework 4.8) |
 | `FCS.Core/FundingAllocation.Tests` | Unit and integration tests (net8.0) |
-| `.githooks` | Pre-commit secret scan |
-| `doc` | Separation documentation |
+| `.githooks` | Pre-commit Betterleaks secret scan (see [doc/SECRET-SCANNING.md](doc/SECRET-SCANNING.md)) |
+| `.gitattributes` | Keeps LF line endings for the git hooks |
+| `Run-UnitTestCodeCoverage.ps1` | Optional local unit test coverage report |
+| `doc` | Separation, secret scanning and unit test coverage documentation |
 
 ## Development workflow
 
@@ -116,6 +119,27 @@ dotnet test FCS.Core\FundingAllocation.Tests\FundingAllocation.Tests.csproj
 | Integration | SQL, CRM, CFS and storage boundaries | CI environment keys | [TODO] |
 
 **Current results (416 tests):** without environment settings 309 pass and 107 fail. With CI settings 394 pass and 22 fail. The same 22 tests fail in the original funding-service-fcs repository (mostly 401 Unauthorized and missing data). See [doc/SEPARATION.md](doc/SEPARATION.md).
+
+### Unit test coverage report (optional)
+
+`Run-UnitTestCodeCoverage.ps1` in the repository root runs the unit tests (`TestCategory=UnitTest`, which need no CI keys) of `FCS.Core\FCS.Core.sln` with code coverage and can produce an HTML report you can view locally.
+
+Prerequisites (in addition to Visual Studio 2022, which provides MSBuild and `vstest.console.exe`):
+
+```powershell
+dotnet tool install --global dotnet-coverage
+dotnet tool install --global dotnet-reportgenerator-globaltool
+```
+
+Run from the repository root:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\Run-UnitTestCodeCoverage.ps1 -Build -Html -Open
+```
+
+The script ends with a summary of the test case counts (total, passed, failed and skipped), the line and branch coverage, and a link to the HTML report: [TestResults/UnitTestCoverage/html/index.html](TestResults/UnitTestCoverage/html/index.html). The link works once the report has been generated.
+
+For all options, outputs, current figures and troubleshooting, see [doc/UNIT-TEST-COVERAGE.md](doc/UNIT-TEST-COVERAGE.md).
 
 **Coverage and quality expectations:** [TODO]
 
@@ -149,7 +173,7 @@ dotnet test FCS.Core\FundingAllocation.Tests\FundingAllocation.Tests.csproj
 | --- | --- | --- |
 | `dotnet build` fails restoring PullFundingAllocations | packages.config project | Use the msbuild command with `-p:RestorePackagesConfig=true` |
 | Many tests fail with `ArgumentNullException` (connectionString) or 401 | Empty settings or missing CI keys | Add local CI keys (not committed) |
-| Commit blocked by pre-commit hook | Secret detected, or Docker not running | Remove the secret, or start Docker/Podman |
+| Commit blocked by pre-commit hook | Secret detected, or Docker not running | Remove the secret, or start Docker/Podman. See [doc/SECRET-SCANNING.md](doc/SECRET-SCANNING.md#common-problems) |
 
 For unresolved issues, contact [TODO: team channel / issue tracker] and include logs with secrets and personal data removed.
 
@@ -157,7 +181,7 @@ For unresolved issues, contact [TODO: team channel / issue tracker] and include 
 
 - Report vulnerabilities through [TODO: private security reporting process]; do not publish sensitive details in public issues.
 - Follow [TODO: DfE secure development and dependency management policy].
-- A pre-commit Betterleaks scan (`.githooks/pre-commit`) checks staged changes for secrets. Enable it with `git config core.hooksPath .githooks`.
+- A pre-commit Betterleaks scan (`.githooks/pre-commit`) checks staged changes for secrets. Enable it with `git config core.hooksPath .githooks`. For setup, verification, false positives and troubleshooting, see [Secret scanning (Betterleaks pre-commit hook)](doc/SECRET-SCANNING.md).
 - Known issue: some NuGet packages are old (for example Newtonsoft.Json was upgraded to 13.0.3 in FeedReader, others may need review). [TODO: dependency scanning]
 
 ## Contributing
@@ -178,6 +202,8 @@ Follow [TODO: CONTRIBUTING.md / team guidance]. Include a clear problem statemen
 
 - [Separation from funding-service-fcs](doc/SEPARATION.md)
 - [Separation steps](doc/SEPARATION-STEPS.md)
+- [Unit test coverage report](doc/UNIT-TEST-COVERAGE.md)
+- [Secret scanning (Betterleaks pre-commit hook)](doc/SECRET-SCANNING.md)
 
 ## Licence and usage
 
