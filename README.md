@@ -10,7 +10,7 @@
 
 ## Overview
 
-This repository holds the FCS funding allocation code (FCS.Core), separated from [funding-service-fcs](https://github.com/DFE-Digital/funding-service-fcs). It reads allocations from the CFS API feed, persists them, and creates and updates the related contracts and allocations in CRM. [TODO: confirm intended users and what is out of scope.]
+This repository holds the FCS funding allocation code (FCS.Core), separated from [funding-service-fcs](https://github.com/DFE-Digital/funding-service-fcs). It reads allocations from the CFS API feed, persists them, and creates and updates the related contracts and allocations in CRM.
 
 ### Key capabilities
 
@@ -33,7 +33,6 @@ This repository holds the FCS funding allocation code (FCS.Core), separated from
    msbuild FCS.Core\FCS.Core.sln -t:Restore,Build -p:RestorePackagesConfig=true
    ```
 5. Run the tests: `dotnet test FCS.Core\FundingAllocation.Tests\FundingAllocation.Tests.csproj`
-6. [TODO: document how to start the WebJobs host locally (FundingAllocation.Azure.WebJobsHostSite) and the expected health check or behaviour.]
 
 ## Prerequisites
 
@@ -64,7 +63,7 @@ Names and purposes only. Never commit real values.
 
 - Settings files: `FCS.Core/FundingAllocation.Tests/appsettings.json`, `appsettings.CI.json`, `appsettings.DCI.json`, and `appsettings.json` in `FundingAllocation` and `FeedReader`. Committed files hold empty or placeholder values only.
 - For local integration tests, put real CI keys in your local `appsettings.CI.json` and `appsettings.json` and do not commit them. Consider `git update-index --skip-worktree <file>` to avoid accidents.
-- Obtain secrets from [TODO: approved secret manager / access process].
+- Obtain secrets from KeyVaults.
 - Never commit secrets, tokens, connection strings or personal data. The pre-commit hook scans for them.
 
 ## Architecture
@@ -93,7 +92,7 @@ Names and purposes only. Never commit real values.
 ## Development workflow
 
 1. Start from the default branch: `main`.
-2. Create a short-lived branch: [TODO: branch naming convention].
+2. Create a short-lived branch: Yet to create.
 3. Make focused changes with tests and documentation updates.
 4. Build and run the tests locally. The pre-commit hook scans staged changes for secrets.
 5. Open a pull request ([TODO: PR template]) and link the work item.
@@ -101,7 +100,6 @@ Names and purposes only. Never commit real values.
 
 **Branch protection:** [TODO]  
 **Coding conventions:** [TODO]  
-**Contribution guide:** [TODO: CONTRIBUTING.md]
 
 ## Build and test
 
@@ -183,7 +181,7 @@ Follow [TODO: CONTRIBUTING.md / team guidance]. Include a clear problem statemen
 
 ## Licence and usage
 
-[TODO: confirm with the team. This is an internal DfE repository; do not assume it is open source.]
+** 
 
 ## Documentation maintenance
 
